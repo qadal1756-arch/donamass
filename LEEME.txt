@@ -1,0 +1,11 @@
+CÓMO CORRERLO EN VISUAL STUDIO CODE
+1. Abre la carpeta donaciones en VS Code.
+2. Terminal > Nuevo terminal:  python app.py   (o  py app.py)
+3. Abre http://localhost:8000   (Ctrl + C para detener)
+
+PARA USAR TUS FOTOS
+Guarda en la carpeta fotos: portada.jpg, salud.jpg, alimentos.jpg, utiles.jpg
+Vuelve a ejecutar app.py. Usa fotos tuyas y con permiso de quienes aparecen.
+
+PARA PUBLICARLA
+Sube el contenido de la carpeta "publico" (se crea al ejecutar app.py).

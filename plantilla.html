@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manos que ayudan</title>
+<meta property="og:title" content="Manos que ayudan">
+<meta property="og:description" content="Tu apoyo llega a quien lo necesita.">
+<style>
+  html{scroll-behavior:smooth}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;font-size:1.1rem;line-height:1.6;background:#fffaf3;color:#17302f}
+  img{display:block;width:100%;height:auto}
+  .hero{background:linear-gradient(135deg,#0b4f4a,#0f766e);color:#fff;padding:2.5rem 1.25rem}
+  .hero>div{max-width:64rem;margin:auto;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:center}
+  .hero img{border-radius:20px;box-shadow:0 20px 40px #0006;max-height:320px;object-fit:cover}
+  h1{font-size:clamp(1.8rem,7vw,3.6rem);line-height:1.1;margin:0}
+  h2{text-align:center;font-size:clamp(1.4rem,5vw,2rem)}
+  main{max-width:64rem;margin:auto;padding:1rem 1.25rem 3rem}
+  .causas{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+  article{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #0f766e22}
+  article img{max-height:200px;object-fit:cover}
+  article div{padding:1.25rem}
+  article a{color:#0b5f59;font-weight:700}
+  #donar{background:#0b4f4a;color:#fff;border-radius:22px;padding:2rem 1rem;text-align:center;margin-top:2.5rem}
+  #clabe{display:block;font-size:clamp(1.1rem,5vw,2.4rem);font-weight:800;letter-spacing:.06em;word-break:break-all;margin:.5rem 0 1rem}
+  .boton{display:inline-block;border:0;border-radius:999px;padding:.85rem 1.6rem;margin:.3rem;font:inherit;font-weight:700;background:#ffc53d;color:#17302f;text-decoration:none;cursor:pointer;touch-action:manipulation}
+  a:focus-visible,button:focus-visible{outline:4px solid #ff6b5e;outline-offset:3px}
+  @media(max-width:480px){
+    .hero{padding:1.5rem 1rem}
+    .boton{display:block;width:100%;text-align:center;margin:.4rem 0}
+    article img{max-height:160px}
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div>
+  <section>
+    <h1>Juntos podemos ayudar más</h1>
+    <p>Cada aportación, grande o pequeña, cambia el día de alguien que lo necesita.</p>
+    <a class="boton" href="#donar">Quiero donar</a>
+  </section>
+  <img src="{{portada}}" alt="Dos personas compartiendo una caja de ayuda">
+</div></header>
+<main>
+  <h2>Nuestras causas</h2>
+  <div class="causas">{{causas}}</div>
+  <section id="donar">
+    <h2>Haz tu donación</h2>
+    <p>Transfiere por SPEI a esta clave interbancaria (CLABE):</p>
+    <span id="clabe">{{clabe}}</span>
+    <button class="boton" type="button" id="copiar">Copiar clave</button>
+    <a class="boton" id="wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    <p role="status" id="aviso"></p>
+  </section>
+</main>
+<script>
+  const aviso = document.getElementById('aviso');
+  document.getElementById('copiar').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('clabe').textContent);
+      aviso.textContent = 'Clave copiada. Gracias por tu apoyo.';
+    } catch { aviso.textContent = 'No se pudo copiar. Selecciona el número y cópialo.'; }
+  };
+  document.getElementById('wa').href =
+    'https://wa.me/?text=' + encodeURIComponent('Ayúdanos a ayudar: ' + location.href);
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dona y ayuda</title>
+<meta property="og:title" content="Dona y ayuda">
+<meta property="og:description" content="Tu apoyo llega a quien lo necesita.">
+<style>
+  body{margin:0;font-family:system-ui,Arial,sans-serif;font-size:1.125rem;line-height:1.6;background:#f7f5f0;color:#1d2b2f}
+  header{background:#14505c;color:#fff;padding:3rem 1rem;text-align:center}
+  main{max-width:44rem;margin:auto;padding:1rem}
+  ul{list-style:none;padding:0}
+  li,.donar{background:#fff;border:1px solid #cfd8d9;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+  h3{margin:0}
+  .clabe{font-size:clamp(1.2rem,6vw,1.9rem);font-weight:700;letter-spacing:.05em;word-break:break-all}
+  button,.boton{display:inline-block;border:0;border-radius:8px;padding:.8rem 1.25rem;font:inherit;font-weight:700;background:#14505c;color:#fff;cursor:pointer;text-decoration:none;margin:.25rem .25rem .25rem 0}
+  button:focus-visible,a:focus-visible{outline:4px solid #e59500;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dona y ayuda</h1>
+  <p>Tu apoyo, grande o pequeño, llega a quien lo necesita.</p>
+</header>
+<main>
+  <h2>Nuestras causas</h2>
+  <ul>{{causas}}</ul>
+  <section class="donar" aria-labelledby="t">
+    <h2 id="t">Cómo donar</h2>
+    <p>Haz una transferencia SPEI a esta cuenta:</p>
+    <p>Banco: <strong>{{banco}}</strong><br>Titular: <strong>{{titular}}</strong></p>
+    <p>CLABE:<br><span class="clabe" id="clabe">{{clabe}}</span></p>
+    <button type="button" id="copiar">Copiar CLABE</button>
+    <a class="boton" id="wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    <p role="status" id="aviso"></p>
+    <p>Antes de confirmar, verifica el nombre del titular.</p>
+  </section>
+</main>
+<script>
+  const aviso = document.getElementById('aviso');
+  document.getElementById('copiar').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('clabe').textContent);
+      aviso.textContent = 'CLABE copiada. ¡Gracias!';
+    } catch { aviso.textContent = 'No se pudo copiar. Selecciona el número y cópialo.'; }
+  };
+  document.getElementById('wa').href =
+    'https://wa.me/?text=' + encodeURIComponent('Ayúdanos a ayudar: ' + location.href);
+</script>
+</body>
+</html>
